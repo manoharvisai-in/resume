@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manohar Resume Generator</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+body { margin:0; font-family:'Poppins',sans-serif; background:var(--bg); color:var(--text); transition:0.3s; }
+:root { --bg:#0f172a; --text:#e2e8f0; --card:#1e293b; --accent:#38bdf8; }
+.light { --bg:#f8fafc; --text:#0f172a; --card:#ffffff; --accent:#2563eb; }
+.container { max-width:1000px; margin:auto; padding:20px; }
+h1,h2 { color:var(--accent); }
+.section { margin:40px 0; }
+.card { background:var(--card); padding:20px; border-radius:12px; margin:10px 0; }
+.header { text-align:center; }
+.profile-img { width:120px; height:120px; border-radius:50%; border:3px solid var(--accent); }
+.skill { margin:10px 0; }
+.progress { height:8px; background:#334155; border-radius:10px; }
+.progress div { height:100%; background:var(--accent); border-radius:10px; }
+button { padding:10px 15px; border:none; margin:5px; border-radius:8px; background:var(--accent); color:white; cursor:pointer; }
+.projects { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:15px; }
+html { scroll-behavior:smooth; }
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<div class="section">
+<h2>Upload Resume</h2>
+<input type="file" id="fileInput" accept=".txt,.pdf">
+<button onclick="loadSample()">Use My Resume Data</button>
+<button onclick="toggleTheme()">Toggle Theme</button>
+<button onclick="generatePortfolio()">Generate Portfolio</button>
+<button onclick="downloadHTML()">Download HTML</button>
+</div>
+
+<div class="header">
+<img src="https://via.placeholder.com/120" class="profile-img">
+<h1 id="name"></h1>
+<p id="title"></p>
+</div>
+
+<div class="section card">
+<h2>About Me</h2>
+<p id="about"></p>
+</div>
+
+<div class="section card">
+<h2>Skills</h2>
+<div id="skills"></div>
+</div>
+
+<div class="section card">
+<h2>Experience</h2>
+<div id="experience"></div>
+</div>
+
+<div class="section card">
+<h2>Projects</h2>
+<div class="projects" id="projects"></div>
+</div>
+
+<div class="section card">
+<h2>Education</h2>
+<div id="education"></div>
+</div>
+
+<div class="section card">
+<h2>Languages</h2>
+<div id="languages"></div>
+</div>
+
+<div class="section card">
+<h2>Extracurricular Activities</h2>
+<div id="activities"></div>
+</div>
+
+<div class="section card">
+<h2>Contact</h2>
+<p id="contact"></p>
+</div>
+
+</div>
+
+<script>
+
+function loadSample() {
+
+// HEADER
+document.getElementById('name').innerText = "VISAI MANOHAR";
+document.getElementById('title').innerText = "Undergrad Engineer (ECE)";
+
+// ABOUT
+document.getElementById('about').innerText = "I am a first-year Electronics and Telecommunication Engineering student at KIIT, Bhubaneswar, passionate about electronics, communication systems, and emerging technologies. I enjoy solving problems and building practical projects.";
+
+// SKILLS
+renderSkills([
+"Electronics Fundamentals",
+"Circuit Theory",
+"Problem Solving",
+"Communication Systems",
+"Adaptability",
+"Quick Learning"
+]);
+
+// EXPERIENCE
+document.getElementById('experience').innerHTML = `
+<p><strong>Fresher</strong> – Currently building skills through academic learning and personal projects.</p>
+`;
+
+// PROJECTS
+renderProjects([
+"Basic Electronic Circuits",
+"Mini Engineering Projects",
+"Future IoT Systems",
+"Tech Blogging"
+]);
+
+// EDUCATION
+document.getElementById('education').innerHTML = `
+<p><strong>B.Tech (ECE)</strong> – KIIT, Bhubaneswar (2025–2029)</p>
+<p><strong>Class XII</strong> – Narayana Institutions, Visakhapatnam (2023–2025)</p>
+<p><strong>Class X</strong> – St Ann's Convent School, Pathapatnam (2023)</p>
+`;
+
+// LANGUAGES
+document.getElementById('languages').innerHTML = `
+<p>English, Hindi, Odia, Telugu</p>
+`;
+
+// ACTIVITIES
+document.getElementById('activities').innerHTML = `
+<p>Sports, Cultural Activities, NSS/Volunteering, Tech Blogging, Clubs</p>
+`;
+
+// CONTACT
+document.getElementById('contact').innerText = "+91-8280809373 | manoharvisai58@gmail.com | Paralakhemundi, Odisha";
+}
+
+function renderSkills(skills) {
+const container = document.getElementById('skills');
+container.innerHTML='';
+skills.forEach(skill=>{
+container.innerHTML += `<div class="skill"><p>${skill}</p><div class="progress"><div style="width:${60+Math.random()*40}%"></div></div></div>`;
+});
+}
+
+function renderProjects(projects) {
+const container = document.getElementById('projects');
+container.innerHTML='';
+projects.forEach(p=>{
+container.innerHTML += `<div class="card">${p}</div>`;
+});
+}
+
+function toggleTheme(){ document.body.classList.toggle('light'); }
+
+function generatePortfolio(){ document.body.style.background="linear-gradient(135deg,#0ea5e9,#9333ea)"; }
+
+function downloadHTML(){
+const html=document.documentElement.outerHTML;
+const blob=new Blob([html],{type:'text/html'});
+const a=document.createElement('a');
+a.href=URL.createObjectURL(blob);
+a.download='manohar_portfolio.html';
+a.click();
+}
+
+// AUTO LOAD DATA
+loadSample();
+
+</script>
+</body>
+</html>
